@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mars Colony Crisis</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #story-image {
+            width: 600px;
+            max-width: 90%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin: 10px auto;
+            width: 80%;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            background-color: #d14a28;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ff6b45;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Mars Colony Crisis</h1>
+
+    <img id="story-image" src="images/mars-map.jpg" alt="Mars Colony">
+
+    <p id="paragraph1"></p>
+    <p id="paragraph2"></p>
+    <p id="paragraph3"></p>
+
+    <button id="choice1"></button>
+    <button id="choice2"></button>
+    <button id="choice3"></button>
+
+    <br>
+
+    <button id="nextButton">Next</button>
+
+    <script>
+
+        const paragraph1 = document.getElementById("paragraph1");
+        const paragraph2 = document.getElementById("paragraph2");
+        const paragraph3 = document.getElementById("paragraph3");
+
+        const choice1 = document.getElementById("choice1");
+        const choice2 = document.getElementById("choice2");
+        const choice3 = document.getElementById("choice3");
+
+        const storyImage = document.getElementById("story-image");
+
+        function changeImage(filename) {
+            storyImage.src = filename;
+        }
+
+        function hideChoices() {
+            choice1.style.display = "none";
+            choice2.style.display = "none";
+            choice3.style.display = "none";
+        }
+
+        function showChoices() {
+            choice1.style.display = "inline-block";
+            choice2.style.display = "inline-block";
+            choice3.style.display = "inline-block";
+        }
+
+        function setStory(text1, text2, text3) {
+            paragraph1.textContent = text1;
+            paragraph2.textContent = text2;
+            paragraph3.textContent = text3;
+        }
+
+        let colonyStatus = "";
+
+        startStory();
+
+        function startStory() {
+
+            changeImage("images/mars-map.jpg");
+
+            setStory(
+                "You wake up inside the Mars Colony.",
+                "An alarm blares through the settlement.",
+                "The colony is losing power and resources are running low."
+            );
+
+            showChoices();
+
+            choice1.textContent = "Repair Reactor";
+            choice2.textContent = "Check Life Support";
+            choice3.textContent = "Investigate Distress Signal";
+
+            choice1.onclick = reactorRoom;
+            choice2.onclick = lifeSupport;
+            choice3.onclick = distressSignal;
+        }
+
+        function reactorRoom() {
+
+            changeImage("images/reactor.jpg");
+
+            setStory(
+                "You arrive at the reactor room.",
+                "The reactor is unstable.",
+                "A puzzle must be solved to restore power."
+            );
+
+            choice1.textContent = "Solve Puzzle";
+            choice2.textContent = "Fail Puzzle";
+            choice3.style.display = "none";
+
+            choice1.onclick = reactorSuccess;
+            choice2.onclick = reactorFail;
+        }
+
+        function reactorSuccess() {
+
+            colonyStatus = "power";
+
+            changeImage("images/power.jpg");
+
+            setStory(
+                "You successfully repair the reactor!",
+                "Partial power returns to the colony.",
+                "You now have access to the colony mainframe."
+            );
+
+            finalDecision();
+        }
+
+        function reactorFail() {
+
+            changeImage("images/meltdown.jpg");
+
+            hideChoices();
+
+            setStory(
+                "The reactor overloads.",
+                "The colony suffers a catastrophic meltdown.",
+                "ENDING: Reactor Meltdown."
+            );
+        }
+
+        function lifeSupport() {
+
+            colonyStatus = "oxygen";
+
+            changeImage("images/lifesupport.jpg");
+
+            setStory(
+                "Life support systems are failing.",
+                "Oxygen reserves are critically low.",
+                "Who should receive the remaining oxygen?"
+            );
+
+            choice1.textContent = "Protect Civilians";
+            choice2.textContent = "Protect Scientists";
+            choice3.style.display = "none";
+
+            choice1.onclick = civilians;
+            choice2.onclick = scientists;
+        }
+
+        function civilians() {
+
+            changeImage("images/civilians.jpg");
+
+            setStory(
+                "You prioritize civilians.",
+                "Most of the colony population survives.",
+                "The colony mainframe becomes available."
+            );
+
+            finalDecision();
+        }
+
+        function scientists() {
+
+            changeImage("images/scientists.jpg");
+
+            setStory(
+                "You prioritize scientists.",
+                "Research teams survive and preserve their work.",
+                "The colony mainframe becomes available."
+            );
+
+            finalDecision();
+        }
+
+        function distressSignal() {
+
+            colonyStatus = "alien";
+
+            changeImage("images/tower.jpg");
+
+            setStory(
+                "You travel to the communication tower.",
+                "A mysterious distress signal is received.",
+                "Will you answer it?"
+            );
+
+            choice1.textContent = "Answer Signal";
+            choice2.textContent = "Ignore Signal";
+            choice3.style.display = "none";
+
+            choice1.onclick = alienTechnology;
+            choice2.onclick = ignoreSignal;
+        }
+
+        function alienTechnology() {
+
+            changeImage("images/alien.jpg");
+
+            setStory(
+                "You answer the signal.",
+                "An abandoned alien device is discovered.",
+                "Its technology could save the colony."
+            );
+
+            finalDecision();
+        }
+
+        function ignoreSignal() {
+
+            changeImage("images/return.jpg");
+
+            setStory(
+                "You ignore the signal.",
+                "You return to colony headquarters.",
+                "The colony mainframe becomes available."
+            );
+
+            finalDecision();
+        }
+
+        function finalDecision() {
+
+            showChoices();
+
+            choice1.textContent = "Use Alien Technology";
+            choice2.textContent = "Evacuate Colony";
+            choice3.textContent = "Repair Systems Manually";
+
+            choice1.onclick = alienEnding;
+            choice2.onclick = evacuationEnding;
+            choice3.onclick = manualEnding;
+
+            nextButton.style.display = "inline-block";
+            nextButton.onclick = dictatorEnding;
+        }
+
+        function alienEnding() {
+
+            changeImage("images/future.jpg");
+
+            hideChoices();
+
+            setStory(
+                "You integrate alien technology.",
+                "The colony becomes more advanced than ever.",
+                "ENDING: Alien-Powered Future."
+            );
+        }
+
+        function evacuationEnding() {
+
+            changeImage("images/evacuation.jpg");
+
+            hideChoices();
+
+            setStory(
+                "You organize a mass evacuation.",
+                "The survivors safely leave Mars.",
+                "ENDING: Mars Evacuation."
+            );
+        }
+
+        function manualEnding() {
+
+            changeImage("images/repair.jpg");
+
+            hideChoices();
+
+            setStory(
+                "The colony repairs its infrastructure manually.",
+                "Hard work restores essential systems.",
+                "ENDING: Colony Saved."
+            );
+        }
+
+        function dictatorEnding() {
+
+            changeImage("images/dictator.jpg");
+
+            hideChoices();
+
+            setStory(
+                "You seize control of the colony.",
+                "All decisions now flow through you.",
+                "ENDING: Dictator of Mars."
+            );
+        }
+
+    </script>
+
+</body>
+</html>
